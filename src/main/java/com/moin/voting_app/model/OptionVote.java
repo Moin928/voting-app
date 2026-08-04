@@ -1,7 +1,6 @@
 package com.moin.voting_app.model;
 
 import jakarta.persistence.Embeddable;
-import jakarta.persistence.Entity;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -13,6 +12,5 @@ public class OptionVote {
 
     private String optionText;
     private Long voteCount = 0L;
-
 
 }
