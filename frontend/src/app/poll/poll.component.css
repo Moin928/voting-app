@@ -1,0 +1,28 @@
+body {
+    background: #f4f7fb;
+}
+
+.card {
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.btn {
+    transition: all .2s ease;
+}
+
+.btn:hover {
+    transform: scale(1.02);
+}
+
+h1 {
+    letter-spacing: .5px;
+}
+
+.badge {
+    font-size: .9rem;
+}
