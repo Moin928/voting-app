@@ -79,7 +79,10 @@
 
             <div
                 class="alert alert-warning mt-4"
-                *ngIf="!isPollValid() && (newPoll.question || newPoll.options[0].optionText || newPoll.options[1].optionText)">
+                *ngIf="!isPollValid() &&
+                       (newPoll.question ||
+                        newPoll.options[0].optionText ||
+                        newPoll.options[1].optionText)">
 
                 <strong>Poll cannot be created.</strong>
 
@@ -105,12 +108,16 @@
         </h2>
 
         <p class="text-muted">
-            {{ polls.length }} Poll{{ polls.length !== 1 ? 's' : '' }} Available
+            {{ polls.length }}
+            Poll{{ polls.length !== 1 ? 's' : '' }}
+            Available
         </p>
 
     </div>
 
-    <div *ngIf="polls.length === 0" class="text-center py-5">
+    <div
+        *ngIf="polls.length === 0"
+        class="text-center py-5">
 
         <h3 class="text-muted">
             No polls available.
@@ -122,9 +129,13 @@
 
     </div>
 
-    <div class="row g-4" *ngIf="polls.length > 0">
+    <div
+        class="row g-4"
+        *ngIf="polls.length > 0">
 
-        <div *ngFor="let poll of polls" class="col-lg-6">
+        <div
+            *ngFor="let poll of polls"
+            class="col-lg-6">
 
             <div class="card shadow border-0 rounded-4 h-100">
 
@@ -134,11 +145,12 @@
                         {{ poll.question }}
                     </h4>
 
-                    <div *ngFor="let option of poll.options; let i = index">
+                    <div
+                        *ngFor="let option of poll.options; let i = index">
 
                         <button
                             *ngIf="poll.id !== undefined"
-                            (click)="vote(poll.id, i)"
+                            (click)="vote(poll.id!, i)"
                             class="btn btn-outline-primary w-100 text-start mb-3">
 
                             <div class="d-flex justify-content-between align-items-center">
