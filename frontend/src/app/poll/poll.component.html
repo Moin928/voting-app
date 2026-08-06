@@ -1,17 +1,168 @@
-<h2>Available Polls</h2>
+<div class="container py-5">
 
-<div>
-  <p>Total polls: {{ polls.length }}</p>
+    <!-- Create Poll Card -->
+    <div class="card shadow-lg border-0 rounded-4 mb-5">
 
-  @for (poll of polls; track poll.id) {
-    <div class="mb-4">
-      <h3>{{ poll.question }}</h3>
+        <div class="card-body p-5">
 
-      <div>
-        @for (option of poll.options; track $index) {
-          <p>{{ option.optionText }} ({{ option.voteCount }} votes)</p>
-        }
-      </div>
+            <h2 class="text-center fw-bold mb-4">
+                🗳️ Create a Poll
+            </h2>
+
+            <div class="mb-4">
+                <label class="form-label fw-semibold">
+                    Poll Question
+                </label>
+
+                <input
+                    [(ngModel)]="newPoll.question"
+                    placeholder="What's on your mind?"
+                    class="form-control form-control-lg"
+                    required
+                />
+            </div>
+
+            <h5 class="fw-bold mb-3">
+                Poll Options
+            </h5>
+
+            <div class="options-container">
+
+                <div
+                    *ngFor="let option of newPoll.options; let i = index; trackBy: trackByIndex"
+                    class="input-group mb-3">
+
+                    <span class="input-group-text">
+                        {{ i + 1 }}
+                    </span>
+
+                    <input
+                        [(ngModel)]="option.optionText"
+                        placeholder="Enter option..."
+                        class="form-control"
+                        required
+                    />
+
+                    <button
+                        *ngIf="newPoll.options.length > 2"
+                        (click)="confirmRemoveOption(i)"
+                        class="btn btn-outline-danger">
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="d-flex gap-3 mt-4">
+
+                <button
+                    (click)="addOption()"
+                    class="btn btn-outline-secondary flex-fill">
+
+                    ➕ Add Option
+
+                </button>
+
+                <button
+                    (click)="createPoll()"
+                    class="btn btn-primary flex-fill"
+                    [disabled]="!isPollValid() || isCreating">
+
+                    {{ isCreating ? 'Creating...' : '🚀 Create Poll' }}
+
+                </button>
+
+            </div>
+
+            <div
+                class="alert alert-warning mt-4"
+                *ngIf="!isPollValid() && (newPoll.question || newPoll.options[0].optionText || newPoll.options[1].optionText)">
+
+                <strong>Poll cannot be created.</strong>
+
+                <ul class="mb-0 mt-2">
+                    <li>The question cannot be empty.</li>
+                    <li>There must be at least two options.</li>
+                    <li>Every option must contain text.</li>
+                    <li>All options must be unique.</li>
+                </ul>
+
+            </div>
+
+        </div>
+
     </div>
-  }
+
+    <!-- Poll List -->
+
+    <div class="text-center mb-4">
+
+        <h2 class="fw-bold">
+            Community Polls
+        </h2>
+
+        <p class="text-muted">
+            {{ polls.length }} Poll{{ polls.length !== 1 ? 's' : '' }} Available
+        </p>
+
+    </div>
+
+    <div *ngIf="polls.length === 0" class="text-center py-5">
+
+        <h3 class="text-muted">
+            No polls available.
+        </h3>
+
+        <p class="text-secondary">
+            Create your first poll above.
+        </p>
+
+    </div>
+
+    <div class="row g-4" *ngIf="polls.length > 0">
+
+        <div *ngFor="let poll of polls" class="col-lg-6">
+
+            <div class="card shadow border-0 rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">
+                        {{ poll.question }}
+                    </h4>
+
+                    <div *ngFor="let option of poll.options; let i = index">
+
+                        <button
+                            *ngIf="poll.id !== undefined"
+                            (click)="vote(poll.id, i)"
+                            class="btn btn-outline-primary w-100 text-start mb-3">
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <span>
+                                    {{ option.optionText }}
+                                </span>
+
+                                <span class="badge bg-primary rounded-pill">
+                                    {{ option.voteCount }}
+                                </span>
+
+                            </div>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
