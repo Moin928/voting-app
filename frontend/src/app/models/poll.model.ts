@@ -4,7 +4,7 @@ export interface OptionVote{
 }
 
 export interface Poll {
-    id : number;
-    question : string;
-    options : OptionVote[];
+    id?: number;
+    question: string;
+    options: OptionVote[];
 }
